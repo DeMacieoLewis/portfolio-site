@@ -2,7 +2,7 @@
 
 My personal portfolio site, built and deployed with security in mind.
 
-**Live site:** _add your pages.dev link here_
+**Live site:** [https://demacieo-lewis.pages.dev ](https://demacieo-lewis.pages.dev)
 
 ## Security Design
 | Choice | Why |
@@ -14,7 +14,7 @@ My personal portfolio site, built and deployed with security in mind.
 | `security.txt` (RFC 9116) | Standard way for researchers to report security issues |
 
 ## Security Headers
-| Header | What it does |
+| `Cross-Origin-Embedder-Policy` | Only allows the page to load resources that explicitly permit it |
 |--------|--------------|
 | `Content-Security-Policy` | Only allows styles and images from this site; blocks scripts, forms, and framing |
 | `Strict-Transport-Security` | Forces browsers to always use HTTPS |
@@ -25,8 +25,16 @@ My personal portfolio site, built and deployed with security in mind.
 | `Cross-Origin-Opener-Policy` / `Cross-Origin-Resource-Policy` | Isolates the site from other origins |
 
 ## Scan Results
-_Add screenshots of your securityheaders.com and Mozilla Observatory results here._
+| Scanner | Grade |
+|---------|-------|
+| Mozilla HTTP Observatory | A+ (12/12 tests passed) |
+| securityheaders.com | A+ |
 
+**Finding fixed:** Observatory recommended adding `Cross-Origin-Embedder-Policy`.
+I added `require-corp`, redeployed, and rescanned. The test went from 0 to +10.
+
+![Mozilla Observatory A+](screenshots/observatory-a-plus.png)
+![securityheaders.com A+](screenshots/securityheaders-a-plus.png)
 ## Files
 ```
 index.html                 Main page
